@@ -1,0 +1,60 @@
+name: task_apk
+description: "Mypcot dashboard — Flutter implementation (Humanoid module)."
+publish_to: 'none'
+version: 1.0.0+1
+ 
+environment:
+  # 3.6.0 floor corresponds to Flutter 3.27+, which introduced
+  # Color.withValues(alpha:) used throughout this codebase in place of
+  # the now-deprecated Color.withOpacity().
+  sdk: '>=3.6.0 <4.0.0'
+ 
+dependencies:
+  flutter:
+    sdk: flutter
+ 
+  # State management
+  flutter_riverpod: ^2.5.1
+ 
+  # SVG rendering for illustrations & icons
+  flutter_svg: ^2.2.0
+ 
+  # Date formatting ("January, 23 2021", "JAN, 2021")
+  intl: ^0.19.0
+ 
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+ 
+flutter:
+  uses-material-design: true
+ 
+  # ---------------------------------------------------------------------
+  # Assets
+  # ---------------------------------------------------------------------
+  # Drop your real illustration/icon/avatar files into these folders using
+  # the filenames referenced in `lib/core/constants/humanoid_assets.dart`.
+  assets:
+    - assets/images/
+    - assets/icons/
+ 
+  # ---------------------------------------------------------------------
+  # Fonts — Roboto registered per the design team's font spec
+  # (Font Name: Roboto, Font color: #2C3D63 — applied via HumanoidColors
+  # and HumanoidTextStyles, not here).
+  # ---------------------------------------------------------------------
+  # Place the corresponding .ttf files under assets/fonts/ with these
+  # exact filenames, or update the paths below to match the files you
+  # already have registered.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
